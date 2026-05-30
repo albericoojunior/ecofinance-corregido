@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operações • EcoFinance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .logo-font { font-family: 'Poppins', system_ui, sans-serif; font-weight: 600; }
+        .nav-link { transition: all 0.2s ease; }
+        .nav-link:hover { background-color: #F1F5F9; }
+        .nav-link.active { background-color: #0D3B2E; color: white; }
+
+        .eco-btn {
+            background-color: #0D3B2E;
+            color: white;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+        }
+        .eco-btn:hover {
+            background-color: #0A2F24;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAF8]">
+   
+    <div class="flex min-h-screen">
+       
+        <!-- SIDEBAR -->
+        <div class="w-64 bg-white border-r border-[#E5E7EB] flex flex-col">
+            <div class="px-6 py-6 border-b border-[#E5E7EB]">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-[#0D3B2E] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-semibold text-[#0D3B2E]">EcoFinance</span>
+                </div>
+            </div>
+
+            <div class="px-3 py-6 flex-1">
+                <nav class="space-y-1">
+                    <a href="dashboard.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="operacoes.html" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-exchange-alt w-5"></i>
+                        <span>Operações</span>
+                    </a>
+                    <a href="metas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-bullseye w-5"></i>
+                        <span>Metas</span>
+                    </a>
+                    <a href="simuladores.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-calculator w-5"></i>
+                        <span>Simuladores</span>
+                    </a>
+                    <a href="conquistas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-trophy w-5"></i>
+                        <span>Conquistas</span>
+                    </a>
+                    <!-- GLOSSÁRIO ADICIONADO -->
+                    <a href="glossario.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-book w-5"></i>
+                        <span>Glossário</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-[#E5E7EB]">
+                <button onclick="logout()" class="w-full flex items-center gap-x-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 rounded-2xl">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 p-8">
+           
+            <div class="mb-8">
+                <h1 class="text-3xl font-semibold text-[#1F2937]">Operações</h1>
+                <p class="text-[#6B7280] mt-1">Registre compras e vendas da sua carteira</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+               
+                <!-- Formulário -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-3xl border border-[#E5E7EB] p-7">
+                        <h2 class="text-xl font-semibold mb-6 text-[#1F2937]">Nova Operação</h2>
+                       
+                        <form id="operationForm" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-medium text-[#374151] mb-1.5">Ticker</label>
+                                <input type="text" id="ticker" required class="w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm uppercase focus:outline-none focus:border-[#0D3B2E]" placeholder="Ex: PETR4">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-[#374151] mb-1.5">Tipo de Ativo</label>
+                                <select id="tipoAtivo" required class="w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm bg-white focus:outline-none focus:border-[#0D3B2E]">
+                                    <option value="ACAO">Ação</option>
+                                    <option value="FII">FII</option>
+                                    <option value="ETF">ETF</option>
+                                    <option value="RENDA_FIXA">Renda Fixa</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-[#374151] mb-1.5">Tipo de Operação</label>
+                                <div class="flex gap-3">
+                                    <label class="flex-1 cursor-pointer">
+                                        <input type="radio" name="tipoOperacao" value="COMPRA" checked class="peer hidden">
+                                        <div class="peer-checked:bg-emerald-600 peer-checked:text-white border border-[#E5E7EB] peer-checked:border-emerald-600 rounded-2xl px-4 py-3 text-center text-sm font-medium transition-all">Compra</div>
+                                    </label>
+                                    <label class="flex-1 cursor-pointer">
+                                        <input type="radio" name="tipoOperacao" value="VENDA" class="peer hidden">
+                                        <div class="peer-checked:bg-red-600 peer-checked:text-white border border-[#E5E7EB] peer-checked:border-red-600 rounded-2xl px-4 py-3 text-center text-sm font-medium transition-all">Venda</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-[#374151] mb-1.5">Quantidade</label>
+                                    <input type="number" id="quantidade" step="0.01" required class="w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm focus:outline-none focus:border-[#0D3B2E]">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-[#374151] mb-1.5">Preço (R$)</label>
+                                    <input type="number" id="preco" step="0.01" required class="w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm focus:outline-none focus:border-[#0D3B2E]">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="eco-btn w-full py-[14px] text-white font-semibold rounded-2xl mt-2">
+                                Executar Operação
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- HISTÓRICO DE OPERAÇÕES -->
+                <div class="lg:col-span-3">
+                    <div class="bg-white rounded-3xl border border-[#E5E7EB] overflow-hidden shadow-sm">
+                        <div class="px-6 py-5 border-b border-[#E5E7EB]">
+                            <h2 class="text-xl font-semibold text-[#1F2937]">Histórico de Operações</h2>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-[#F8FAF8]">
+                                    <tr>
+                                        <th class="px-6 py-4 text-left font-semibold text-[#6B7280]">Data</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-[#6B7280]">Ticker</th>
+                                        <th class="px-6 py-4 text-left font-semibold text-[#6B7280]">Operação</th>
+                                        <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Qtd</th>
+                                        <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Preço</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="operationsTableBody" class="divide-y divide-[#E5E7EB]">
+                                    <!-- Preenchido via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+    <div id="confirmModal"
+         onclick="if (event.target.id === 'confirmModal') hideConfirmModal()"
+         class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[9999]">
+       
+        <div onclick="event.stopImmediatePropagation()"
+             class="bg-white rounded-3xl w-full max-w-md mx-4 p-8 shadow-2xl">
+           
+            <h3 class="text-xl font-semibold mb-1">Confirmar Operação</h3>
+            <p class="text-[#6B7280] text-sm mb-6">Revise os dados antes de confirmar</p>
+
+            <div class="bg-[#F8FAF8] rounded-2xl p-5 mb-6 text-sm space-y-1" id="confirmDetails">
+                <!-- Preenchido via JavaScript -->
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="hideConfirmModal()"
+                        class="flex-1 py-[13px] border border-[#E5E7EB] rounded-2xl text-sm font-medium hover:bg-[#F8FAF8]">
+                    Cancelar
+                </button>
+                <button onclick="confirmOperation()"
+                        class="flex-1 eco-btn py-[13px] text-white rounded-2xl text-sm font-medium">
+                    Confirmar Operação
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!localStorage.getItem('ecofinance_token')) {
+            window.location.href = 'index.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('ecofinance_token');
+            window.location.href = 'index.html';
+        }
+
+        let pendingOperation = null;
+
+        // Abre o modal de confirmação
+        document.getElementById('operationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const ticker = document.getElementById('ticker').value.toUpperCase();
+            const tipoAtivo = document.getElementById('tipoAtivo').value;
+            const tipoOperacao = document.querySelector('input[name="tipoOperacao"]:checked').value;
+            const quantidade = parseFloat(document.getElementById('quantidade').value);
+            const preco = parseFloat(document.getElementById('preco').value);
+            const valorTotal = quantidade * preco;
+
+            pendingOperation = { ticker, tipoAtivo, tipoOperacao, quantidade, preco };
+
+            const details = document.getElementById('confirmDetails');
+            details.innerHTML = `
+                <div class="flex justify-between py-1"><span class="text-[#6B7280]">Ticker</span> <span class="font-semibold">${ticker}</span></div>
+                <div class="flex justify-between py-1"><span class="text-[#6B7280]">Tipo de Ativo</span> <span>${tipoAtivo}</span></div>
+                <div class="flex justify-between py-1"><span class="text-[#6B7280]">Operação</span>
+                    <span class="font-semibold ${tipoOperacao === 'COMPRA' ? 'text-emerald-600' : 'text-red-600'}">${tipoOperacao}</span>
+                </div>
+                <div class="flex justify-between py-1"><span class="text-[#6B7280]">Quantidade</span> <span class="font-semibold">${quantidade}</span></div>
+                <div class="flex justify-between py-1"><span class="text-[#6B7280]">Preço unitário</span> <span>R$ ${preco.toFixed(2)}</span></div>
+                <div class="border-t mt-2 pt-3 flex justify-between text-base font-semibold">
+                    <span>Valor Total</span>
+                    <span>R$ ${valorTotal.toFixed(2)}</span>
+                </div>
+            `;
+
+            document.getElementById('confirmModal').classList.remove('hidden');
+            document.getElementById('confirmModal').classList.add('flex');
+        });
+
+        function hideConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('flex');
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        async function confirmOperation() {
+            if (!pendingOperation) return;
+
+            const buttons = document.querySelectorAll('#confirmModal button');
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+                await createOperation(
+                    pendingOperation.ticker,
+                    pendingOperation.tipoAtivo,
+                    pendingOperation.tipoOperacao,
+                    pendingOperation.quantidade,
+                    pendingOperation.preco
+                );
+
+                hideConfirmModal();
+
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-3 rounded-2xl flex items-center gap-x-2 shadow-lg z-[99999]';
+                toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> <span>Operação registrada com sucesso!</span>`;
+                document.body.appendChild(toast);
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1400);
+
+            } catch (error) {
+                alert('Erro: ' + error.message);
+                hideConfirmModal();
+            } finally {
+                buttons.forEach(b => b.disabled = false);
+                pendingOperation = null;
+            }
+        }
+
+        async function loadOperationsHistory() {
+            try {
+                const operations = await getOperations();
+                const tbody = document.getElementById('operationsTableBody');
+                tbody.innerHTML = '';
+
+                if (!operations || operations.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-6 py-10 text-center text-[#6B7280]">
+                                Nenhuma operação registrada ainda.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                operations.forEach(op => {
+                    const date = new Date(op.data).toLocaleString('pt-BR', {
+                        day: '2-digit', month: '2-digit', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit', second: '2-digit'
+                    });
+
+                    const isCompra = op.tipo === 'COMPRA';
+                    const tipoClass = isCompra 
+                        ? 'bg-emerald-100 text-emerald-700' 
+                        : 'bg-red-100 text-red-600';
+
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-[#F8FAF8] transition-colors">
+                            <td class="px-6 py-4 text-[#6B7280] whitespace-nowrap">${date}</td>
+                            <td class="px-6 py-4 font-semibold text-[#1F2937]">${op.ticker}</td>
+                            <td class="px-6 py-4">
+                                <span class="inline-block px-3 py-0.5 text-xs font-medium ${tipoClass} rounded-full">
+                                    ${op.tipo}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-right font-medium">${op.quantidade}</td>
+                            <td class="px-6 py-4 text-right font-medium">R$ ${op.preco.toFixed(2)}</td>
+                        </tr>
+                    `;
+                });
+            } catch (error) {
+                console.error(error);
+                const tbody = document.getElementById('operationsTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-red-500">
+                            Erro ao carregar histórico de operações.
+                        </td>
+                    </tr>`;
+            }
+        }
+
+        window.onload = function() {
+            loadOperationsHistory();
+        }
+    </script>
+</body>
+</html>

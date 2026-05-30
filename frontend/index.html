@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFinance • Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Poppins', system_ui, sans-serif;
+            font-weight: 600;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modern-input {
+            transition: all 0.2s ease;
+        }
+        
+        .modern-input:focus {
+            border-color: #0D3B2E;
+            box-shadow: 0 0 0 3px rgba(13, 59, 46, 0.1);
+        }
+
+        .eco-btn {
+            background-color: #0D3B2E;
+            transition: all 0.3s ease;
+        }
+        
+        .eco-btn:hover {
+            background-color: #0a2f24;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgb(13 59 46 / 0.2);
+        }
+
+        .eco-btn:active {
+            transform: scale(0.985);
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAF8] min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-[1100px] w-full mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row min-h-[620px]">
+            
+            <!-- LEFT PANEL -->
+            <div class="w-full lg:w-3/5 p-10 lg:p-14 flex flex-col fade-in">
+                
+                <div class="flex items-center gap-x-3 mb-10">
+                    <div class="w-11 h-11 bg-[#0D3B2E] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-white text-3xl"></i>
+                    </div>
+                    <span class="logo-font text-3xl font-semibold text-[#0D3B2E]">EcoFinance</span>
+                </div>
+
+                <div class="mb-8">
+                    <h1 class="text-[28px] font-semibold tracking-[-0.5px] text-[#1F2937] mb-2">Bem-vindo de volta!</h1>
+                    <p class="text-[#6B7280] text-[15px]">Faça login para continuar gerenciando suas finanças de forma consciente.</p>
+                </div>
+
+                <form id="loginForm" class="space-y-5 flex-1">
+                    <div>
+                        <label class="block text-sm font-medium text-[#374151] mb-1.5">Nome de usuário</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center">
+                                <i class="fa-regular fa-user text-[#9CA3AF]"></i>
+                            </div>
+                            <input type="text" id="email" required
+                                   class="modern-input w-full pl-11 pr-4 py-[13px] border border-[#E5E7EB] rounded-2xl text-sm"
+                                   placeholder="Seu nome de usuário">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-[#374151] mb-1.5">Senha</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center">
+                                <i class="fa-solid fa-lock text-[#9CA3AF]"></i>
+                            </div>
+                            <input type="password" id="password" required
+                                   class="modern-input w-full pl-11 pr-12 py-[13px] border border-[#E5E7EB] rounded-2xl text-sm"
+                                   placeholder="••••••••">
+                            <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-[#9CA3AF]">
+                                <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center gap-x-2">
+                            <input type="checkbox" checked class="accent-[#0D3B2E]">
+                            <span class="text-[#4B5563]">Lembrar de mim</span>
+                        </label>
+                        <a href="#" class="text-[#0D3B2E] hover:underline">Esqueci minha senha</a>
+                    </div>
+
+                    <button type="submit"
+                            class="eco-btn w-full py-3.5 text-white font-semibold rounded-2xl text-[15px] mt-2">
+                        Entrar
+                    </button>
+
+                    <div class="flex items-center gap-x-4 pt-2">
+                        <div class="flex-1 h-px bg-[#E5E7EB]"></div>
+                        <span class="text-xs text-[#9CA3AF]">OU</span>
+                        <div class="flex-1 h-px bg-[#E5E7EB]"></div>
+                    </div>
+
+                    <div class="text-center">
+                        <span class="text-sm text-[#6B7280]">Ainda não tem uma conta? </span>
+                        <button type="button" onclick="showRegisterModal()" class="text-[#0D3B2E] font-semibold hover:underline">Criar conta</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="w-full lg:w-2/5 relative flex items-center justify-center p-10 overflow-hidden rounded-r-3xl"
+                 style="background-image: url('https://picsum.photos/id/1016/900/900'); background-size: cover; background-position: center;">
+                
+                <div class="absolute inset-0 bg-[#0D3B2E]/75"></div>
+                <div class="absolute inset-0 bg-gradient-to-br from-[#0D3B2E]/60 via-transparent to-black/30"></div>
+
+                <div class="relative z-10 max-w-[280px] text-center">
+                    <div class="glass rounded-3xl p-8 text-left shadow-2xl border border-white/20">
+                        <div class="flex justify-center mb-5">
+                            <div class="w-10 h-10 bg-white/25 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-leaf text-white text-[22px]"></i>
+                            </div>
+                        </div>
+                        <h2 class="text-white text-[26px] font-semibold leading-tight mb-4">Conecte-se com um futuro melhor</h2>
+                        <p class="text-white/85 text-[13.5px]">No EcoFinance, você tem o controle das suas finanças e acompanha seus investimentos de forma simples e eficiente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl w-full max-w-md mx-4 p-8">
+            <div class="text-center mb-6">
+                <div class="mx-auto w-12 h-12 bg-[#0D3B2E] rounded-2xl flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-user-plus text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold">Crie sua conta grátis</h3>
+            </div>
+
+            <form id="registerForm" class="space-y-4">
+                <input type="text" id="regNome" placeholder="Nome completo" required class="modern-input w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl">
+                <input type="email" id="regEmail" placeholder="E-mail" required class="modern-input w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl">
+                <input type="password" id="regSenha" placeholder="Senha (mín. 8 caracteres)" required minlength="8" class="modern-input w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl">
+
+                <button type="submit" class="eco-btn w-full py-3 text-white font-semibold rounded-2xl">Criar minha conta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso (NOVO) -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-3xl w-full max-w-md mx-4 p-8 text-center">
+            <div class="mx-auto w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-5">
+                <i class="fa-solid fa-check text-emerald-600 text-3xl"></i>
+            </div>
+            
+            <h3 class="text-2xl font-semibold text-[#1F2937] mb-2">Conta criada com sucesso!</h3>
+            <p class="text-[#6B7280] mb-6">Sua conta foi criada. Faça login para começar a usar o EcoFinance.</p>
+            
+            <button onclick="goToLogin()" 
+                    class="eco-btn w-full py-3 text-white font-semibold rounded-2xl">
+                Fazer Login
+            </button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function showRegisterModal() {
+            const modal = document.getElementById('registerModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function hideRegisterModal() {
+            const modal = document.getElementById('registerModal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const original = btn.innerHTML;
+            btn.innerHTML = 'Entrando...';
+            btn.disabled = true;
+
+            try {
+                await login(username, password);
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                alert('Erro ao fazer login: ' + err.message);
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }
+        });
+
+        // Cadastro
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('regNome').value;
+            const email = document.getElementById('regEmail').value;
+            const senha = document.getElementById('regSenha').value;
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const original = btn.innerHTML;
+            btn.innerHTML = 'Criando...';
+            btn.disabled = true;
+
+            try {
+                await register(nome, email, senha);
+                hideRegisterModal();
+                
+                // Mostra modal de sucesso bonito
+                showSuccessModal(email);
+                
+            } catch (err) {
+                alert('Erro ao criar conta: ' + err.message);
+            } finally {
+                btn.innerHTML = original;
+                btn.disabled = false;
+            }
+        });
+
+        function showSuccessModal(email) {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Preenche o email no formulário de login
+            document.getElementById('email').value = email;
+        }
+
+        function goToLogin() {
+            const successModal = document.getElementById('successModal');
+            successModal.classList.remove('flex');
+            successModal.classList.add('hidden');
+            
+            // Foca no campo de senha
+            setTimeout(() => {
+                document.getElementById('password').focus();
+            }, 300);
+        }
+    </script>
+</body>
+</html>

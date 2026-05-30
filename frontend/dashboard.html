@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard • EcoFinance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .logo-font { font-family: 'Poppins', system_ui, sans-serif; font-weight: 600; }
+        .nav-link { transition: all 0.2s ease; }
+        .nav-link:hover { background-color: #F1F5F9; }
+        .nav-link.active { background-color: #0D3B2E; color: white; }
+        
+        .kpi-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+
+        .table-row:hover {
+            background-color: #F8FAF8;
+        }
+
+        .metric-value {
+            font-feature-settings: "tnum";
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAF8]">
+    
+    <div class="flex min-h-screen">
+        
+        <!-- SIDEBAR -->
+        <div class="w-64 bg-white border-r border-[#E5E7EB] flex flex-col">
+            <div class="px-6 py-6 border-b border-[#E5E7EB]">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-[#0D3B2E] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-semibold text-[#0D3B2E]">EcoFinance</span>
+                </div>
+            </div>
+
+            <div class="px-3 py-6 flex-1">
+                <nav class="space-y-1">
+                    <a href="dashboard.html" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="operacoes.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-exchange-alt w-5"></i>
+                        <span>Operações</span>
+                    </a>
+                    <a href="metas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-bullseye w-5"></i>
+                        <span>Metas</span>
+                    </a>
+                    <a href="simuladores.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-calculator w-5"></i>
+                        <span>Simuladores</span>
+                    </a>
+                    <a href="conquistas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-trophy w-5"></i>
+                        <span>Conquistas</span>
+                    </a>
+                    <!-- GLOSSÁRIO ADICIONADO -->
+                    <a href="glossario.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-book w-5"></i>
+                        <span>Glossário</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-[#E5E7EB]">
+                <button onclick="logout()" class="w-full flex items-center gap-x-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 rounded-2xl">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1">
+            
+            <!-- HEADER -->
+            <div class="bg-white border-b border-[#E5E7EB] px-8 py-5 flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-semibold text-[#1F2937]">Dashboard</h1>
+                    <p class="text-sm text-[#6B7280]">Visão geral da sua carteira</p>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <button onclick="loadPortfolio()" 
+                            class="flex items-center gap-x-2 px-5 py-2.5 border border-[#E5E7EB] hover:bg-[#F8FAF8] rounded-2xl text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-sync-alt mr-2"></i> 
+                        Atualizar
+                    </button>
+                    <button onclick="window.location.href='operacoes.html'" 
+                            class="flex items-center gap-x-2 bg-[#0D3B2E] hover:bg-[#0a2f24] text-white px-5 py-2.5 rounded-2xl text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-plus mr-2"></i> 
+                        Nova Operação
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-8">
+                
+                <!-- KPI CARDS (4 colunas) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="kpiCards">
+                    <!-- Preenchido via JavaScript -->
+                </div>
+
+                <!-- CARTEIRA -->
+                <div class="bg-white rounded-3xl border border-[#E5E7EB] overflow-hidden">
+                    <div class="px-6 py-5 border-b border-[#E5E7EB] flex items-center justify-between">
+                        <div>
+                            <h2 class="text-xl font-semibold text-[#1F2937]">Sua Carteira de Investimentos</h2>
+                            <p class="text-sm text-[#6B7280]">Posições abertas</p>
+                        </div>
+                        <button onclick="loadPortfolio()" 
+                                class="text-sm text-[#0D3B2E] font-medium flex items-center gap-x-1.5 hover:text-[#0a2f24]">
+                            <i class="fa-solid fa-sync-alt"></i>
+                            <span>Atualizar</span>
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-[#F8FAF8]">
+                                    <th class="px-6 py-4 text-left font-semibold text-[#6B7280]">Ticker</th>
+                                    <th class="px-6 py-4 text-left font-semibold text-[#6B7280]">Tipo</th>
+                                    <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Qtd</th>
+                                    <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Preço Médio</th>
+                                    <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Preço Atual</th>
+                                    <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Investido</th>
+                                    <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Saldo Atual</th>
+                                    <th class="px-6 py-4 text-right font-semibold text-[#6B7280]">Lucro/Prejuízo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="portfolioTableBody" class="divide-y divide-[#E5E7EB]">
+                                <!-- Preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-xs text-[#6B7280]">
+                    * <strong>Lucro/Prejuízo Não Realizado</strong> = Resultado das posições que você ainda mantém.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!localStorage.getItem('ecofinance_token')) {
+            window.location.href = 'index.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('ecofinance_token');
+            window.location.href = 'index.html';
+        }
+
+        async function loadPortfolio() {
+            const tbody = document.getElementById('portfolioTableBody');
+            const kpiContainer = document.getElementById('kpiCards');
+
+            try {
+                const portfolio = await getPortfolio();
+
+                const patrimonioPosicoes = portfolio.patrimonio_total || 0;
+                const investido = portfolio.total_investido || 0;
+                const lucroNaoRealizado = patrimonioPosicoes - investido;
+                const qtdAtivos = portfolio.quantidade_ativos || 0;
+
+                // KPI CARDS
+                kpiContainer.innerHTML = `
+                    <div class="kpi-card bg-white rounded-3xl p-5 border border-[#E5E7EB]">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-10 h-10 bg-emerald-100 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-wallet text-emerald-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#6B7280]">Patrimônio Total</p>
+                                <p class="text-2xl font-semibold metric-value">R$ ${patrimonioPosicoes.toLocaleString('pt-BR')}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card bg-white rounded-3xl p-5 border border-[#E5E7EB]">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-10 h-10 bg-violet-100 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line text-violet-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#6B7280]">Valor em Posições</p>
+                                <p class="text-2xl font-semibold metric-value">R$ ${patrimonioPosicoes.toLocaleString('pt-BR')}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card bg-white rounded-3xl p-5 border border-[#E5E7EB]">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-10 h-10 ${lucroNaoRealizado >= 0 ? 'bg-emerald-100' : 'bg-red-100'} rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid ${lucroNaoRealizado >= 0 ? 'fa-arrow-trend-up text-emerald-600' : 'fa-arrow-trend-down text-red-600'}"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#6B7280]">Lucro/Prejuízo Não Realizado</p>
+                                <p class="text-2xl font-semibold metric-value ${lucroNaoRealizado >= 0 ? 'text-emerald-600' : 'text-red-600'}">
+                                    ${lucroNaoRealizado >= 0 ? '+' : ''}R$ ${lucroNaoRealizado.toLocaleString('pt-BR')}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card bg-white rounded-3xl p-5 border border-[#E5E7EB]">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-10 h-10 bg-amber-100 rounded-2xl flex items-center justify-center">
+                                <i class="fa-solid fa-layer-group text-amber-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[#6B7280]">Ativos na Carteira</p>
+                                <p class="text-2xl font-semibold metric-value">${qtdAtivos}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // TABELA
+                tbody.innerHTML = '';
+
+                if (!portfolio.ativos || portfolio.ativos.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="px-6 py-14 text-center">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-16 h-16 bg-[#F1F5F9] rounded-3xl flex items-center justify-center mb-4">
+                                        <i class="fa-solid fa-chart-pie text-3xl text-[#9CA3AF]"></i>
+                                    </div>
+                                    <p class="font-medium text-[#374151]">Sua carteira está vazia</p>
+                                    <p class="text-sm text-[#6B7280] mt-1">Comece a investir e acompanhe seus ativos aqui.</p>
+                                    
+                                    <button onclick="window.location.href='operacoes.html'" 
+                                            class="mt-5 flex items-center gap-x-2 bg-[#0D3B2E] hover:bg-[#0a2f24] text-white px-5 py-2.5 rounded-2xl text-sm font-medium">
+                                        <i class="fa-solid fa-plus mr-2"></i>
+                                        Fazer primeira operação
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                portfolio.ativos.forEach(a => {
+                    const isPositive = a.lucro_prejuizo_reais >= 0;
+                    const lucroClass = isPositive ? 'text-emerald-600' : 'text-red-600';
+
+                    tbody.innerHTML += `
+                        <tr class="table-row transition-colors">
+                            <td class="px-6 py-4 font-semibold text-[#1F2937]">${a.ticker}</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700">${a.tipo}</span>
+                            </td>
+                            <td class="px-6 py-4 text-right font-medium">${a.quantidade}</td>
+                            <td class="px-6 py-4 text-right">R$ ${a.preco_medio.toFixed(2)}</td>
+                            <td class="px-6 py-4 text-right">R$ ${a.preco_atual.toFixed(2)}</td>
+                            <td class="px-6 py-4 text-right">R$ ${a.valor_investido.toFixed(2)}</td>
+                            <td class="px-6 py-4 text-right font-semibold">R$ ${a.saldo_atual.toFixed(2)}</td>
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex flex-col items-end">
+                                    <span class="font-semibold ${lucroClass}">
+                                        ${isPositive ? '+' : ''}R$ ${a.lucro_prejuizo_reais.toFixed(2)}
+                                    </span>
+                                    <span class="text-xs ${lucroClass}">
+                                        ${isPositive ? '+' : ''}${a.lucro_prejuizo_percentual.toFixed(1)}%
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+            } catch (error) {
+                console.error('Erro ao carregar dashboard:', error);
+            }
+        }
+
+        window.onload = function() {
+            loadPortfolio();
+        }
+    </script>
+</body>
+</html>

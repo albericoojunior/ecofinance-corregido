@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossário • EcoFinance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .logo-font { font-family: 'Poppins', system_ui, sans-serif; font-weight: 600; }
+        .nav-link { transition: all 0.2s ease; }
+        .nav-link:hover { background-color: #F1F5F9; }
+        .nav-link.active { background-color: #0D3B2E; color: white; }
+
+        .term-card {
+            transition: all 0.3s ease;
+        }
+        .term-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAF8]">
+    
+    <div class="flex min-h-screen">
+        
+        <!-- SIDEBAR -->
+        <div class="w-64 bg-white border-r border-[#E5E7EB] flex flex-col">
+            <div class="px-6 py-6 border-b border-[#E5E7EB]">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-[#0D3B2E] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-leaf text-white text-xl"></i>
+                    </div>
+                    <span class="logo-font text-2xl font-semibold text-[#0D3B2E]">EcoFinance</span>
+                </div>
+            </div>
+
+            <div class="px-3 py-6 flex-1">
+                <nav class="space-y-1">
+                    <a href="dashboard.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-chart-line w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="operacoes.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-exchange-alt w-5"></i>
+                        <span>Operações</span>
+                    </a>
+                    <a href="metas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-bullseye w-5"></i>
+                        <span>Metas</span>
+                    </a>
+                    <a href="simuladores.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-calculator w-5"></i>
+                        <span>Simuladores</span>
+                    </a>
+                    <a href="conquistas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                        <i class="fa-solid fa-trophy w-5"></i>
+                        <span>Conquistas</span>
+                    </a>
+                    <a href="glossario.html" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-book w-5"></i>
+                        <span>Glossário</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-[#E5E7EB]">
+                <button onclick="logout()" class="w-full flex items-center gap-x-3 px-4 py-2 text-sm text-red-500 hover:bg-red-50 rounded-2xl">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-semibold text-[#1F2937]">Economês Zero</h1>
+                <p class="text-[#6B7280] mt-1">Glossário simples para você entender os principais termos do mundo financeiro</p>
+            </div>
+
+            <!-- Barra de Pesquisa -->
+            <div class="mb-8">
+                <div class="relative max-w-md">
+                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-[#9CA3AF]"></i>
+                    <input type="text" id="searchInput" 
+                           class="w-full pl-11 pr-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm focus:outline-none focus:border-[#0D3B2E]"
+                           placeholder="Buscar termo (ex: SELIC, CDI, Dividendos...)">
+                </div>
+            </div>
+
+            <!-- Lista de Termos -->
+            <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Termos carregados via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        if (!localStorage.getItem('ecofinance_token')) {
+            window.location.href = 'index.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('ecofinance_token');
+            window.location.href = 'index.html';
+        }
+
+        // Lista de termos do glossário
+        const glossaryTerms = [
+            {
+                term: "SELIC",
+                definition: "Taxa básica de juros da economia brasileira. É a taxa que o governo paga para quem empresta dinheiro para ele. Serve como referência para todos os outros juros do país."
+            },
+            {
+                term: "CDI",
+                definition: "Taxa que os bancos usam entre si para emprestar dinheiro. É muito parecida com a SELIC e é usada como referência para rendimentos de CDBs, LCIs e LCAs."
+            },
+            {
+                term: "IPCA",
+                definition: "Índice oficial de inflação do Brasil. Mede a variação de preços de produtos e serviços consumidos pelas famílias. Quando o IPCA sobe, seu dinheiro perde poder de compra."
+            },
+            {
+                term: "Dividendos",
+                definition: "Parte do lucro que uma empresa distribui aos seus acionistas. É uma forma de receber renda passiva investindo em ações ou Fundos Imobiliários."
+            },
+            {
+                term: "FII (Fundo Imobiliário)",
+                definition: "Tipo de investimento que permite você investir em imóveis sem precisar comprar um imóvel físico. Você recebe aluguéis de forma proporcional às cotas que possui."
+            },
+            {
+                term: "CDB",
+                definition: "Título emitido por bancos para captar dinheiro. Você empresta seu dinheiro para o banco e recebe juros em troca. É protegido pelo FGC até R$ 250 mil."
+            },
+            {
+                term: "Tesouro Selic",
+                definition: "Título público mais seguro do Brasil. Seu rendimento acompanha a taxa SELIC. É considerado o investimento mais seguro do país."
+            },
+            {
+                term: "Preço Médio",
+                definition: "Valor médio que você pagou por cada cota ou ação de um ativo. É calculado somando o valor total investido e dividindo pela quantidade total."
+            },
+            {
+                term: "Reserva de Emergência",
+                definition: "Quantia guardada para imprevistos (como perda de emprego ou problema de saúde). O ideal é ter entre 3 a 12 meses de despesas guardados em investimentos de alta liquidez e baixo risco."
+            },
+            {
+                term: "Juros Compostos",
+                definition: "Juros sobre juros. É quando os rendimentos gerados são reinvestidos e passam a gerar novos rendimentos. É o principal motor da construção de patrimônio no longo prazo."
+            },
+            {
+                term: "Liquidez",
+                definition: "Facilidade de transformar um investimento em dinheiro. Quanto maior a liquidez, mais rápido você consegue resgatar seu dinheiro sem perder valor."
+            },
+            {
+                term: "Risco x Retorno",
+                definition: "Relação entre o quanto você pode ganhar e o quanto você pode perder. Quanto maior o retorno esperado, geralmente maior é o risco envolvido."
+            }
+        ];
+
+        function renderGlossary(filteredTerms = glossaryTerms) {
+            const container = document.getElementById('glossaryGrid');
+            container.innerHTML = '';
+
+            if (filteredTerms.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border p-8 text-center">
+                        <p class="text-[#6B7280]">Nenhum termo encontrado com essa busca.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredTerms.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl border p-6 term-card`;
+                
+                card.innerHTML = `
+                    <h3 class="font-semibold text-lg text-[#1F2937] mb-3">${item.term}</h3>
+                    <p class="text-[#4B5563] text-sm leading-relaxed">${item.definition}</p>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Filtro de busca
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            const filtered = glossaryTerms.filter(item => 
+                item.term.toLowerCase().includes(searchTerm) || 
+                item.definition.toLowerCase().includes(searchTerm)
+            );
+            
+            renderGlossary(filtered);
+        });
+
+        // Carregar glossário ao iniciar
+        function initGlossary() {
+            renderGlossary();
+        }
+
+        window.onload = function() {
+            initGlossary();
+        };
+    </script>
+</body>
+</html>
