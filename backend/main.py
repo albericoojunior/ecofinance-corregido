@@ -1,8 +1,11 @@
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 import models
 from database import engine
@@ -34,27 +37,66 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="EcoFinance API",
     version="2.1",
-    description="Backend da aplicação EcoFinance - API REST para app mobile",
+    description="Backend da aplicação EcoFinance",
     lifespan=lifespan
 )
 
-# CORS - permite frontend em desenvolvimento (Live Server, etc.)
+# CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "*"
-    ],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# ==================== Rotas da API ====================
+# ==================== CAMINHO DO FRONTEND ====================
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend")
+
+
+# ==================== SERVIR FRONTEND ====================
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
+
+
+# ==================== ROTAS DO FRONTEND ====================
+@app.get("/")
+async def serve_index():
+    return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+
+
+@app.get("/dashboard")
+async def serve_dashboard():
+    return FileResponse(os.path.join(FRONTEND_DIR, "dashboard.html"))
+
+
+@app.get("/operacoes")
+async def serve_operacoes():
+    return FileResponse(os.path.join(FRONTEND_DIR, "operacoes.html"))
+
+
+@app.get("/metas")
+async def serve_metas():
+    return FileResponse(os.path.join(FRONTEND_DIR, "metas.html"))
+
+
+@app.get("/simuladores")
+async def serve_simuladores():
+    return FileResponse(os.path.join(FRONTEND_DIR, "simuladores.html"))
+
+
+@app.get("/conquistas")
+async def serve_conquistas():
+    return FileResponse(os.path.join(FRONTEND_DIR, "conquistas.html"))
+
+
+@app.get("/glossario")
+async def serve_glossario():
+    return FileResponse(os.path.join(FRONTEND_DIR, "glossario.html"))
+
+
+# ==================== ROTAS DA API ====================
 app.include_router(usuarios.router)
 app.include_router(carteira.router)
 app.include_router(metas.router)
@@ -64,7 +106,7 @@ app.include_router(simulador.router)
 app.include_router(glossario.router)
 
 
-@app.get("/")
+@app.get("/api")
 def root():
     return {
         "message": "EcoFinance API está rodando",
