@@ -173,7 +173,7 @@
         </div>
     </div>
 
-    <!-- Modal de Sucesso (NOVO) -->
+    <!-- Modal de Sucesso -->
     <div id="successModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
         <div class="bg-white rounded-3xl w-full max-w-md mx-4 p-8 text-center">
             <div class="mx-auto w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center mb-5">
@@ -190,7 +190,10 @@
         </div>
     </div>
 
-    <script src="js/api.js"></script>
+    <!-- ===================== CORREÇÃO AQUI ===================== -->
+    <script src="/static/js/api.js"></script>
+    <!-- ======================================================== -->
+
     <script>
         function togglePassword() {
             const input = document.getElementById('password');
@@ -229,7 +232,7 @@
 
             try {
                 await login(username, password);
-                window.location.href = 'dashboard.html';
+                window.location.href = 'dashboard';
             } catch (err) {
                 alert('Erro ao fazer login: ' + err.message);
                 btn.innerHTML = original;
@@ -252,10 +255,7 @@
             try {
                 await register(nome, email, senha);
                 hideRegisterModal();
-                
-                // Mostra modal de sucesso bonito
                 showSuccessModal(email);
-                
             } catch (err) {
                 alert('Erro ao criar conta: ' + err.message);
             } finally {
@@ -268,8 +268,6 @@
             const modal = document.getElementById('successModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            
-            // Preenche o email no formulário de login
             document.getElementById('email').value = email;
         }
 
@@ -278,7 +276,6 @@
             successModal.classList.remove('flex');
             successModal.classList.add('hidden');
             
-            // Foca no campo de senha
             setTimeout(() => {
                 document.getElementById('password').focus();
             }, 300);

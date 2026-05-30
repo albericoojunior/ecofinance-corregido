@@ -43,28 +43,27 @@
 
             <div class="px-3 py-6 flex-1">
                 <nav class="space-y-1">
-                    <a href="dashboard.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="dashboard" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-chart-line w-5"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="operacoes.html" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
+                    <a href="operacoes" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
                         <i class="fa-solid fa-exchange-alt w-5"></i>
                         <span>Operações</span>
                     </a>
-                    <a href="metas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="metas" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-bullseye w-5"></i>
                         <span>Metas</span>
                     </a>
-                    <a href="simuladores.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="simuladores" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-calculator w-5"></i>
                         <span>Simuladores</span>
                     </a>
-                    <a href="conquistas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="conquistas" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-trophy w-5"></i>
                         <span>Conquistas</span>
                     </a>
-                    <!-- GLOSSÁRIO ADICIONADO -->
-                    <a href="glossario.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="glossario" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-book w-5"></i>
                         <span>Glossário</span>
                     </a>
@@ -199,15 +198,18 @@
         </div>
     </div>
 
-    <script src="js/api.js"></script>
+    <!-- ===================== CORREÇÃO ===================== -->
+    <script src="/static/js/api.js"></script>
+    <!-- =================================================== -->
+
     <script>
         if (!localStorage.getItem('ecofinance_token')) {
-            window.location.href = 'index.html';
+            window.location.href = 'index';
         }
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index.html';
+            window.location.href = 'index';
         }
 
         let pendingOperation = null;
@@ -272,7 +274,7 @@
                 document.body.appendChild(toast);
 
                 setTimeout(() => {
-                    window.location.href = 'dashboard.html';
+                    window.location.href = 'dashboard';
                 }, 1400);
 
             } catch (error) {

@@ -43,28 +43,28 @@
 
             <div class="px-3 py-6 flex-1">
                 <nav class="space-y-1">
-                    <a href="dashboard.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+
+                    <a href="dashboard" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-chart-line w-5"></i>
                         <span>Dashboard</span>
                     </a>
-                    <a href="operacoes.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="operacoes" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-exchange-alt w-5"></i>
                         <span>Operações</span>
                     </a>
-                    <a href="metas.html" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
+                    <a href="metas" class="nav-link active flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium">
                         <i class="fa-solid fa-bullseye w-5"></i>
                         <span>Metas</span>
                     </a>
-                    <a href="simuladores.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="simuladores" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-calculator w-5"></i>
                         <span>Simuladores</span>
                     </a>
-                    <a href="conquistas.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="conquistas" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-trophy w-5"></i>
                         <span>Conquistas</span>
                     </a>
-                    <!-- GLOSSÁRIO ADICIONADO -->
-                    <a href="glossario.html" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
+                    <a href="glossario" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-book w-5"></i>
                         <span>Glossário</span>
                     </a>
@@ -174,15 +174,18 @@
         </div>
     </div>
 
-    <script src="js/api.js"></script>
+    <!-- ===================== CORREÇÃO ===================== -->
+    <script src="/static/js/api.js"></script>
+    <!-- =================================================== -->
+
     <script>
         if (!localStorage.getItem('ecofinance_token')) {
-            window.location.href = 'index.html';
+            window.location.href = 'index';
         }
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index.html';
+            window.location.href = 'index';
         }
 
         let goals = [];
@@ -300,21 +303,12 @@
             }
 
             try {
-                await updateGoalProgressAPI(currentUpdatingGoalId, newValue);
+                await updateGoalProgress(currentUpdatingGoalId, newValue);
                 hideUpdateProgressModal();
                 await loadGoals();
             } catch (error) {
                 alert('Erro ao atualizar progresso: ' + error.message);
             }
-        }
-
-        async function updateGoalProgressAPI(goalId, valor_atual) {
-            const response = await fetch(`${API_BASE}/metas/${goalId}?valor_atual=${valor_atual}`, {
-                method: 'PUT',
-                headers: getAuthHeaders()
-            });
-            if (!response.ok) throw new Error('Erro ao atualizar meta');
-            return await response.json();
         }
 
         // === MODAL EXCLUIR META ===
@@ -341,21 +335,22 @@
             if (!currentDeletingGoalId) return;
 
             try {
-                await deleteGoalAPI(currentDeletingGoalId);
+                // Usando a função do api.js (se existir) ou fetch direto
+                const response = await fetch(`${window.location.origin}/metas/${currentDeletingGoalId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('ecofinance_token')}`
+                    }
+                });
+                
+                if (!response.ok) throw new Error('Erro ao excluir meta');
+                
                 hideDeleteGoalModal();
                 await loadGoals();
             } catch (error) {
                 alert('Erro ao excluir meta: ' + error.message);
                 hideDeleteGoalModal();
             }
-        }
-
-        async function deleteGoalAPI(goalId) {
-            const response = await fetch(`${API_BASE}/metas/${goalId}`, {
-                method: 'DELETE',
-                headers: getAuthHeaders()
-            });
-            if (!response.ok) throw new Error('Erro ao excluir meta');
         }
 
         window.onload = async function() {
