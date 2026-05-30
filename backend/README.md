@@ -1,23 +1,16 @@
-# 🚀 EcoFinance API
+# 🚀 EcoFinance
 
-Backend profissional para aplicação de **educação financeira** com foco em investimentos, carteira de ativos e simulações.
+Sistema completo de **educação financeira** e gerenciamento de investimentos com backend em FastAPI e frontend web moderno.
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python)](https://www.python.org/)
-[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-RED?style=flat&logo=sqlalchemy)](https://www.sqlalchemy.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
-## 📋 Sobre o Projeto
+## 📌 Sobre o Projeto
 
-O **EcoFinance** é uma API REST completa para gerenciamento de finanças pessoais com foco em:
-
-- 📈 **Carteira de Investimentos** (Ações, FIIs, ETFs e Renda Fixa)
-- 🔐 **Autenticação JWT** segura
-- 📊 **Cotações em tempo real** via Yahoo Finance
-- 🧮 **Simulador de juros compostos** usando taxa SELIC real
-- 📚 **Glossário educacional**
+O **EcoFinance** é uma aplicação full-stack desenvolvida para ajudar pessoas a controlarem melhor suas finanças pessoais e investimentos. O sistema conta com backend robusto em FastAPI e um frontend web moderno, com autenticação segura via JWT, atualização automática de cotações e simuladores educacionais utilizando a taxa SELIC real.
 
 ---
 
@@ -25,42 +18,85 @@ O **EcoFinance** é uma API REST completa para gerenciamento de finanças pessoa
 
 ### ✅ Implementadas
 
-- [x] Cadastro e autenticação de usuários (JWT + bcrypt)
-- [x] Registro de operações de compra e venda
-- [x] Resumo da carteira com **preço atual**, lucro/prejuízo em R$ e %
-- [x] Cache inteligente de cotações + atualização automática a cada 15 minutos
-- [x] Simulação de custo de oportunidade (SELIC)
-- [x] Simulação de juros compostos com aportes mensais
-- [x] Glossário financeiro básico
-
-### 🚧 Planejadas
-
-- [ ] Endpoints de Metas financeiras
-- [ ] Histórico de poupança
-- [ ] Sistema de conquistas/medalhas
-- [ ] Dashboard com gráficos
-- [ ] Suporte a múltiplas moedas
+- Cadastro e autenticação de usuários com JWT + bcrypt
+- Registro de operações de compra e venda (Ações, FIIs, ETFs e Renda Fixa)
+- Dashboard com resumo da carteira, preço atualizado e lucro/prejuízo em R$ e %
+- Atualização automática de cotações a cada 15 minutos
+- Simulador de Custo de Oportunidade (comparação com SELIC)
+- Simulador de Juros Compostos com aportes mensais
+- Glossário financeiro educacional
+- Sistema de Conquistas (medalhas automáticas)
+- Gestão de Metas financeiras
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
-| Tecnologia       | Finalidade                          |
-|------------------|-------------------------------------|
-| **FastAPI**      | Framework da API                    |
-| **SQLAlchemy**   | ORM e banco de dados                |
-| **Pydantic**     | Validação de dados                  |
-| **JWT + bcrypt** | Autenticação segura                 |
-| **yfinance**     | Cotações de ativos brasileiros      |
-| **APScheduler**  | Tarefas em background               |
-| **httpx**        | Requisições HTTP assíncronas        |
+| Camada       | Tecnologia                     |
+|--------------|--------------------------------|
+| **Backend**  | FastAPI + SQLAlchemy           |
+| **Frontend** | HTML + Tailwind CSS + JavaScript |
+| **Autenticação** | JWT + bcrypt               |
+| **Cotações** | yfinance + APScheduler         |
+| **Banco**    | SQLite                         |
 
 ---
 
-## 🚀 Como Rodar o Projeto
+## 🚀 Como Rodar Localmente
 
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/ecofinance-api.git
-cd ecofinance-apiS
+git clone https://github.com/seu-usuario/eco-finance-app.git
+cd eco-finance-app
+2. Configure o Backend
+Bashcd backend
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# Linux / Mac
+source venv/bin/activate
+
+pip install -r requirements.txt
+3. Crie o arquivo .env
+Dentro da pasta backend, crie um arquivo chamado .env com o seguinte conteúdo:
+envJWT_SECRET_KEY=sua-chave-secreta-aqui
+DATABASE_URL=sqlite:///./ecofinance.db
+CORS_ORIGINS=*
+ENV=development
+4. Execute o projeto
+Bashuvicorn main:app --reload
+Acesse o sistema em: http://127.0.0.1:8000
+
+📁 Estrutura do Projeto
+texteco-finance-app/
+├── backend/                 # API FastAPI
+│   ├── main.py
+│   ├── routers/
+│   ├── models.py
+│   ├── schemas.py
+│   └── requirements.txt
+│
+├── frontend/                # Frontend Web
+│   ├── index.html
+│   ├── dashboard.html
+│   ├── operacoes.html
+│   ├── metas.html
+│   ├── simuladores.html
+│   ├── conquistas.html
+│   ├── glossario.html
+│   └── js/api.js
+│
+└── README.md
+
+👨‍🏫 Para Avaliação
+Este projeto foi desenvolvido com o objetivo de aplicar na prática os conceitos de:
+
+Desenvolvimento Full-Stack
+Autenticação segura com JWT
+Consumo de APIs externas
+Organização de código em camadas
+Criação de interfaces web funcionais
