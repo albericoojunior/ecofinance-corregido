@@ -6,6 +6,8 @@
     <title>Dashboard • EcoFinance</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
         body { font-family: 'Inter', system_ui, sans-serif; }
@@ -91,6 +93,9 @@
                 <div>
                     <h1 class="text-2xl font-semibold text-[#1F2937]">Dashboard</h1>
                     <p class="text-sm text-[#6B7280]">Visão geral da sua carteira</p>
+                    <p class="text-xs text-[#9CA3AF] mt-0.5" id="lastUpdateTime">
+                        <!-- Preenchido via JavaScript -->
+                    </p>
                 </div>
                 
                 <div class="flex items-center gap-x-3">
@@ -112,6 +117,27 @@
                 <!-- KPI CARDS -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="kpiCards">
                     <!-- Preenchido via JavaScript -->
+                </div>
+
+                <!-- ALOCAÇÃO DA CARTEIRA (Gráfico de Pizza) -->
+                <div class="bg-white rounded-3xl border border-[#E5E7EB] p-6 mb-8" id="allocationCard">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold text-[#1F2937]">Alocação da Carteira</h2>
+                            <p class="text-sm text-[#6B7280]">Distribuição por tipo de ativo</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col lg:flex-row items-center gap-8">
+                        <!-- Gráfico -->
+                        <div class="w-full lg:w-1/2 max-w-[280px]">
+                            <canvas id="allocationChart" width="280" height="280"></canvas>
+                        </div>
+                        
+                        <!-- Legenda -->
+                        <div class="flex-1 w-full" id="allocationLegend">
+                            <!-- Preenchido via JavaScript -->
+                        </div>
+                    </div>
                 </div>
 
                 <!-- CARTEIRA -->
@@ -156,9 +182,7 @@
         </div>
     </div>
 
-    <!-- ===================== CORREÇÃO ===================== -->
     <script src="/static/js/api.js"></script>
-    <!-- =================================================== -->
 
     <script>
         // Proteção de rota
@@ -168,7 +192,7 @@
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index';
+            window.location.href = '/';
         }
 
         async function loadPortfolio() {
@@ -236,6 +260,20 @@
                     </div>
                 `;
 
+                // ==================== NOVO: GRÁFICO DE ALOCAÇÃO ====================
+                renderAllocationChart(portfolio.ativos || []);
+
+                // Atualiza o horário da última atualização das cotações
+                const lastUpdateEl = document.getElementById('lastUpdateTime');
+                if (lastUpdateEl) {
+                    const now = new Date();
+                    const timeString = now.toLocaleTimeString('pt-BR', { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    });
+                    lastUpdateEl.innerHTML = `Cotações atualizadas em ${timeString}`;
+                }
+
                 // TABELA
                 tbody.innerHTML = '';
 
@@ -293,7 +331,111 @@
 
             } catch (error) {
                 console.error('Erro ao carregar dashboard:', error);
-                alert('Erro ao carregar dados da carteira. Verifique se você está logado.');
+                showToast('Erro ao carregar dados da carteira. Verifique se você está logado.', 'error');
+            }
+        }
+
+        // ==================== FUNÇÃO: GRÁFICO DE ALOCAÇÃO ====================
+        let allocationChartInstance = null;
+
+        function renderAllocationChart(ativos) {
+            const canvas = document.getElementById('allocationChart');
+            const legendContainer = document.getElementById('allocationLegend');
+
+            if (!canvas || !legendContainer) return;
+
+            // Agrupar por tipo
+            const distribuicao = {};
+            let total = 0;
+
+            ativos.forEach(ativo => {
+                const tipo = ativo.tipo || 'Outros';
+                const valor = ativo.saldo_atual || 0;
+                if (!distribuicao[tipo]) distribuicao[tipo] = 0;
+                distribuicao[tipo] += valor;
+                total += valor;
+            });
+
+            const tipos = Object.keys(distribuicao);
+            const valores = Object.values(distribuicao);
+            const percentuais = valores.map(v => total > 0 ? ((v / total) * 100).toFixed(1) : 0);
+
+            // Cores bonitas por tipo
+            const cores = {
+                'ACAO': '#0D3B2E',
+                'FII': '#10B981',
+                'ETF': '#3B82F6',
+                'RENDA_FIXA': '#8B5CF6',
+                'Outros': '#6B7280'
+            };
+
+            const backgroundColors = tipos.map(t => cores[t] || '#6B7280');
+
+            // Destruir gráfico anterior
+            if (allocationChartInstance) {
+                allocationChartInstance.destroy();
+            }
+
+            // Criar gráfico de pizza
+            allocationChartInstance = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: tipos,
+                    datasets: [{
+                        data: valores,
+                        backgroundColor: backgroundColors,
+                        borderColor: '#ffffff',
+                        borderWidth: 3,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => {
+                                    const valor = context.raw;
+                                    const perc = percentuais[context.dataIndex];
+                                    return ` R$ ${valor.toLocaleString('pt-BR')} (${perc}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Gerar legenda customizada
+            let legendHTML = '<div class="space-y-3">';
+            tipos.forEach((tipo, index) => {
+                const cor = backgroundColors[index];
+                const valor = valores[index];
+                const perc = percentuais[index];
+
+                legendHTML += `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-x-3">
+                            <div class="w-4 h-4 rounded-full" style="background-color: ${cor}"></div>
+                            <span class="font-medium text-[#374151]">${tipo}</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-semibold text-[#1F2937]">R$ ${valor.toLocaleString('pt-BR')}</div>
+                            <div class="text-xs text-[#6B7280]">${perc}%</div>
+                        </div>
+                    </div>
+                `;
+            });
+            legendHTML += '</div>';
+
+            legendContainer.innerHTML = legendHTML;
+
+            // Mostrar/ocultar card se não tiver dados
+            const card = document.getElementById('allocationCard');
+            if (card) {
+                card.style.display = tipos.length > 0 ? 'block' : 'none';
             }
         }
 

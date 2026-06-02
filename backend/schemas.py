@@ -24,12 +24,20 @@ class UsuarioResponse(BaseModel):
     email: str
     model_config = ConfigDict(from_attributes=True)
 
+class UsuarioUpdate(BaseModel):
+    nome: Optional[str] = Field(None, min_length=3, description="Novo nome de usuário")
+    email: Optional[EmailStr] = Field(None, description="Novo e-mail")
+
+class SenhaChange(BaseModel):
+    senha_atual: str = Field(min_length=8, description="Senha atual para confirmação")
+    nova_senha: str = Field(min_length=8, description="Nova senha (mínimo 8 caracteres)")
+
 class Token(BaseModel):
     access_token: str
     token_type: str
 
 class MetaCreate(BaseModel):
-    nome: str = Field(min_length=3, description="Nome da meta financeira")
+    nome: str = Field(min_length=2, description="Nome da meta financeira")
     valor_objetivo: float = Field(gt=0)
 
 class MetaResponse(BaseModel):

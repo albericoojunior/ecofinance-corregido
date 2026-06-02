@@ -23,7 +23,7 @@ def criar_meta(meta: schemas.MetaCreate, db: Session = Depends(get_db),
     try:
         with LOCK_METAS:
             db_meta = models.Meta(
-                id_usuario=usuario.id,           # ← Agora usa o usuário autenticado
+                id_usuario=usuario.id,
                 nome=meta.nome,
                 valor_objetivo=meta.valor_objetivo,
                 valor_atual=0.0
@@ -32,7 +32,6 @@ def criar_meta(meta: schemas.MetaCreate, db: Session = Depends(get_db),
             db.commit()
             db.refresh(db_meta)
 
-            # Concede medalhas automaticamente (agora seguro)
             verificar_e_conceder_medalhas(usuario.id, db)
 
         return db_meta
@@ -62,9 +61,15 @@ def atualizar_meta(meta_id: int,
             raise HTTPException(404, "Meta não encontrada")
 
         if valor_atual is not None:
-            if valor_atual < 0:
-                raise HTTPException(400, "Valor atual inválido")
-            meta.valor_atual = min(valor_atual, meta.valor_objetivo)
+            # ==================== CORREÇÃO IMPORTANTE ====================
+            # Agora SOMAMOS o valor enviado ao valor atual existente.
+            # Isso permite o usuário "adicionar mais dinheiro" sem perder o que já tinha.
+            if valor_atual > 0:
+                meta.valor_atual = min(meta.valor_atual + valor_atual, meta.valor_objetivo)
+            else:
+                meta.valor_atual = min(valor_atual, meta.valor_objetivo)
+            # ============================================================
+
         elif meta_update is not None:
             meta.nome = meta_update.nome
             meta.valor_objetivo = meta_update.valor_objetivo

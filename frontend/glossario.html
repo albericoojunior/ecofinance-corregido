@@ -98,9 +98,7 @@
         </div>
     </div>
 
-    <!-- ===================== CORREÇÃO ===================== -->
     <script src="/static/js/api.js"></script>
-    <!-- =================================================== -->
 
     <script>
         if (!localStorage.getItem('ecofinance_token')) {
@@ -109,10 +107,10 @@
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index';
+            window.location.href = '/';
         }
 
-        // Lista de termos do glossário
+        // Lista completa e rica de termos (fonte única de verdade - funciona offline)
         const glossaryTerms = [
             {
                 term: "SELIC",
@@ -202,6 +200,7 @@
             renderGlossary(filtered);
         });
 
+        // Inicialização - sempre funciona (mesmo sem depender de api.js)
         window.onload = function() {
             renderGlossary();
         };

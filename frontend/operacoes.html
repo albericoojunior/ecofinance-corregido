@@ -198,9 +198,7 @@
         </div>
     </div>
 
-    <!-- ===================== CORREÇÃO ===================== -->
     <script src="/static/js/api.js"></script>
-    <!-- =================================================== -->
 
     <script>
         if (!localStorage.getItem('ecofinance_token')) {
@@ -209,7 +207,7 @@
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index';
+            window.location.href = '/';
         }
 
         let pendingOperation = null;
@@ -267,18 +265,14 @@
                 );
 
                 hideConfirmModal();
-
-                const toast = document.createElement('div');
-                toast.className = 'fixed bottom-6 right-6 bg-emerald-600 text-white px-6 py-3 rounded-2xl flex items-center gap-x-2 shadow-lg z-[99999]';
-                toast.innerHTML = `<i class="fa-solid fa-check-circle"></i> <span>Operação registrada com sucesso!</span>`;
-                document.body.appendChild(toast);
+                showToast('Operação registrada com sucesso!', 'success');
 
                 setTimeout(() => {
                     window.location.href = 'dashboard';
                 }, 1400);
 
             } catch (error) {
-                alert('Erro: ' + error.message);
+                showToast('Erro: ' + error.message, 'error');
                 hideConfirmModal();
             } finally {
                 buttons.forEach(b => b.disabled = false);
@@ -336,6 +330,7 @@
                             Erro ao carregar histórico de operações.
                         </td>
                     </tr>`;
+                showToast('Erro ao carregar histórico de operações.', 'error');
             }
         }
 

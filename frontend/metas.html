@@ -43,7 +43,6 @@
 
             <div class="px-3 py-6 flex-1">
                 <nav class="space-y-1">
-
                     <a href="dashboard" class="nav-link flex items-center gap-x-3 px-4 py-3 rounded-2xl text-sm font-medium text-[#475569]">
                         <i class="fa-solid fa-chart-line w-5"></i>
                         <span>Dashboard</span>
@@ -134,12 +133,14 @@
     <div id="updateProgressModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
         <div class="bg-white rounded-3xl w-full max-w-md mx-4 p-8">
             <h3 class="text-xl font-semibold mb-1">Atualizar Progresso</h3>
-            <p class="text-[#6B7280] text-sm mb-6">Informe o novo valor atual da meta</p>
+            <p class="text-[#6B7280] text-sm mb-6">Adicione mais dinheiro à sua meta</p>
            
             <div class="mb-6">
-                <label class="block text-sm font-medium text-[#374151] mb-1.5">Novo Valor Atual (R$)</label>
+                <label class="block text-sm font-medium text-[#374151] mb-1.5">Quanto você quer adicionar agora? (R$)</label>
                 <input type="number" id="newProgressValue" step="0.01" 
-                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm focus:outline-none focus:border-[#0D3B2E]">
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl text-sm focus:outline-none focus:border-[#0D3B2E]"
+                       placeholder="Ex: 200">
+                <p class="text-xs text-[#6B7280] mt-1">Esse valor será somado ao que você já tem na meta.</p>
             </div>
 
             <div class="flex gap-3">
@@ -158,8 +159,15 @@
     <!-- Modal Excluir Meta -->
     <div id="deleteGoalModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
         <div class="bg-white rounded-3xl w-full max-w-md mx-4 p-8">
-            <h3 class="text-xl font-semibold mb-2">Excluir Meta</h3>
-            <p class="text-[#6B7280] mb-6">Tem certeza que deseja excluir a meta <strong id="deleteGoalName"></strong>?</p>
+            <div class="flex items-center gap-x-3 mb-4">
+                <div class="w-10 h-10 bg-red-100 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-exclamation-triangle text-red-600 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-red-600">Excluir Meta</h3>
+            </div>
+            
+            <p class="text-[#374151] mb-2">Tem certeza que deseja excluir a meta <strong id="deleteGoalName"></strong>?</p>
+            <p class="text-sm text-red-500 mb-6">⚠️ Essa ação não pode ser desfeita.</p>
 
             <div class="flex gap-3">
                 <button onclick="hideDeleteGoalModal()" 
@@ -167,16 +175,15 @@
                     Cancelar
                 </button>
                 <button onclick="confirmDeleteGoal()" 
-                        class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-2xl text-sm font-medium">
-                    Excluir Meta
+                        class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 rounded-2xl text-sm font-semibold flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Sim, excluir meta</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ===================== CORREÇÃO ===================== -->
     <script src="/static/js/api.js"></script>
-    <!-- =================================================== -->
 
     <script>
         if (!localStorage.getItem('ecofinance_token')) {
@@ -185,13 +192,12 @@
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index';
+            window.location.href = '/';
         }
 
         let goals = [];
         let currentUpdatingGoalId = null;
         let currentDeletingGoalId = null;
-        let currentDeletingGoalName = null;
 
         async function loadGoals() {
             try {
@@ -199,6 +205,7 @@
                 renderGoals();
             } catch (error) {
                 console.error('Erro ao carregar metas:', error);
+                showToast('Erro ao carregar suas metas', 'error');
             }
         }
 
@@ -270,9 +277,12 @@
                 await createGoal(name, value);
                 hideCreateGoalModal();
                 e.target.reset();
-                await loadGoals();
+                showToast('Meta criada com sucesso!', 'success');
             } catch (error) {
-                alert('Erro ao criar meta: ' + error.message);
+                showToast('Erro ao criar meta: ' + error.message, 'error');
+            } finally {
+                // Atualização automática da página após criar meta
+                await loadGoals();
             }
         });
 
@@ -298,24 +308,25 @@
 
             const newValue = parseFloat(document.getElementById('newProgressValue').value);
             if (isNaN(newValue) || newValue < 0) {
-                alert('Por favor, insira um valor válido.');
+                showToast('Por favor, insira um valor válido.', 'error');
                 return;
             }
 
             try {
                 await updateGoalProgress(currentUpdatingGoalId, newValue);
                 hideUpdateProgressModal();
-                await loadGoals();
+                showToast('Progresso atualizado com sucesso!', 'success');
             } catch (error) {
-                alert('Erro ao atualizar progresso: ' + error.message);
+                showToast('Erro ao atualizar progresso: ' + error.message, 'error');
+            } finally {
+                // Garante que a tela sempre atualize automaticamente (mesmo se der erro no toast)
+                await loadGoals();
             }
         }
 
         // === MODAL EXCLUIR META ===
         function showDeleteGoalModal(goalId, goalName) {
             currentDeletingGoalId = goalId;
-            currentDeletingGoalName = goalName;
-            
             document.getElementById('deleteGoalName').innerText = goalName;
             
             const modal = document.getElementById('deleteGoalModal');
@@ -328,28 +339,42 @@
             modal.classList.remove('flex');
             modal.classList.add('hidden');
             currentDeletingGoalId = null;
-            currentDeletingGoalName = null;
         }
 
         async function confirmDeleteGoal() {
             if (!currentDeletingGoalId) return;
 
             try {
-                // Usando a função do api.js (se existir) ou fetch direto
-                const response = await fetch(`${window.location.origin}/metas/${currentDeletingGoalId}`, {
-                    method: 'DELETE',
-                    headers: {
-                        'Authorization': `Bearer ${localStorage.getItem('ecofinance_token')}`
-                    }
-                });
-                
-                if (!response.ok) throw new Error('Erro ao excluir meta');
+                // Tenta usar a função do api.js se existir
+                if (typeof deleteGoal === 'function') {
+                    await deleteGoal(currentDeletingGoalId);
+                } else {
+                    // Fallback direto
+                    const response = await fetch(`${window.location.origin}/metas/${currentDeletingGoalId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${localStorage.getItem('ecofinance_token')}`
+                        }
+                    });
+                    if (!response.ok) throw new Error('Erro ao excluir meta');
+                }
                 
                 hideDeleteGoalModal();
-                await loadGoals();
+                showToast('Meta excluída com sucesso!', 'success');
             } catch (error) {
-                alert('Erro ao excluir meta: ' + error.message);
+                showToast('Erro ao excluir meta: ' + error.message, 'error');
                 hideDeleteGoalModal();
+            } finally {
+                // Atualização automática da página após excluir meta
+                await loadGoals();
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            if (window.showToast) {
+                window.showToast(message, type);
+            } else {
+                alert(message);
             }
         }
 

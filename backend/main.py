@@ -36,8 +36,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="EcoFinance API",
-    version="2.1",
-    description="Backend da aplicação EcoFinance",
+    version="2.2",
+    description="Backend da aplicação EcoFinance - Versão com Perfil e Troca de Senha",
     lifespan=lifespan
 )
 
@@ -111,5 +111,5 @@ def root():
     return {
         "message": "EcoFinance API está rodando",
         "docs": "/docs",
-        "version": "2.1"
+        "version": "2.2 - Perfil e Troca de Senha implementados"
     }

@@ -90,9 +90,7 @@
         </div>
     </div>
 
-    <!-- ===================== CORREÇÃO ===================== -->
     <script src="/static/js/api.js"></script>
-    <!-- =================================================== -->
 
     <script>
         if (!localStorage.getItem('ecofinance_token')) {
@@ -101,7 +99,7 @@
 
         function logout() {
             localStorage.removeItem('ecofinance_token');
-            window.location.href = 'index';
+            window.location.href = '/';
         }
 
         // Lista completa de todas as conquistas do sistema
@@ -224,6 +222,7 @@
                         </button>
                     </div>
                 `;
+                showToast('Erro ao carregar conquistas: ' + error.message, 'error');
             }
         }
 

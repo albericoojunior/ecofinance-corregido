@@ -68,7 +68,7 @@ DATABASE_URL=sqlite:///./ecofinance.db
 CORS_ORIGINS=*
 ENV=development
 4. Execute o projeto
-Bashuvicorn main:app --reload
+Bash uvicorn main:app --reload
 Acesse o sistema em: http://127.0.0.1:8000
 
 📁 Estrutura do Projeto

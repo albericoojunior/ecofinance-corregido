@@ -79,14 +79,14 @@
 
                 <form id="loginForm" class="space-y-5 flex-1">
                     <div>
-                        <label class="block text-sm font-medium text-[#374151] mb-1.5">Nome de usuário</label>
+                        <label class="block text-sm font-medium text-[#374151] mb-1.5">E-mail</label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center">
-                                <i class="fa-regular fa-user text-[#9CA3AF]"></i>
+                                <i class="fa-regular fa-envelope text-[#9CA3AF]"></i>
                             </div>
-                            <input type="text" id="email" required
+                            <input type="email" id="username" required
                                    class="modern-input w-full pl-11 pr-4 py-[13px] border border-[#E5E7EB] rounded-2xl text-sm"
-                                   placeholder="Seu nome de usuário">
+                                   placeholder="seu@email.com">
                         </div>
                     </div>
 
@@ -133,7 +133,7 @@
 
             <!-- RIGHT PANEL -->
             <div class="w-full lg:w-2/5 relative flex items-center justify-center p-10 overflow-hidden rounded-r-3xl"
-                 style="background-image: url('https://picsum.photos/id/1016/900/900'); background-size: cover; background-position: center;">
+                 style="background-image: url('/static/leaves-bg.jpg'); background-size: cover; background-position: center;">
                 
                 <div class="absolute inset-0 bg-[#0D3B2E]/75"></div>
                 <div class="absolute inset-0 bg-gradient-to-br from-[#0D3B2E]/60 via-transparent to-black/30"></div>
@@ -168,7 +168,15 @@
                 <input type="email" id="regEmail" placeholder="E-mail" required class="modern-input w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl">
                 <input type="password" id="regSenha" placeholder="Senha (mín. 8 caracteres)" required minlength="8" class="modern-input w-full px-4 py-3 border border-[#E5E7EB] rounded-2xl">
 
-                <button type="submit" class="eco-btn w-full py-3 text-white font-semibold rounded-2xl">Criar minha conta</button>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="hideRegisterModal()" 
+                            class="flex-1 py-3 border border-[#E5E7EB] rounded-2xl text-sm font-medium hover:bg-[#F8FAF8]">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 eco-btn py-3 text-white font-semibold rounded-2xl">
+                        Criar minha conta
+                    </button>
+                </div>
             </form>
         </div>
     </div>
@@ -190,9 +198,7 @@
         </div>
     </div>
 
-    <!-- ===================== CORREÇÃO AQUI ===================== -->
     <script src="/static/js/api.js"></script>
-    <!-- ======================================================== -->
 
     <script>
         function togglePassword() {
@@ -222,7 +228,7 @@
         // Login
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const username = document.getElementById('email').value;
+            const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
 
             const btn = e.target.querySelector('button[type="submit"]');
@@ -234,7 +240,7 @@
                 await login(username, password);
                 window.location.href = 'dashboard';
             } catch (err) {
-                alert('Erro ao fazer login: ' + err.message);
+                showToast('Erro ao fazer login: ' + err.message, 'error');
                 btn.innerHTML = original;
                 btn.disabled = false;
             }
@@ -257,7 +263,7 @@
                 hideRegisterModal();
                 showSuccessModal(email);
             } catch (err) {
-                alert('Erro ao criar conta: ' + err.message);
+                showToast('Erro ao criar conta: ' + err.message, 'error');
             } finally {
                 btn.innerHTML = original;
                 btn.disabled = false;
@@ -268,7 +274,7 @@
             const modal = document.getElementById('successModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            document.getElementById('email').value = email;
+            document.getElementById('username').value = email;
         }
 
         function goToLogin() {
