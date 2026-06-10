@@ -30,12 +30,12 @@ def criar_usuario(usuario: schemas.UsuarioCreate, db: Session = Depends(get_db))
 
 @router.post("/login", response_model=schemas.Token)
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    # Login agora feito por e-mail (melhor prática)
+    
     usuario = db.query(models.Usuario).filter(models.Usuario.email == form_data.username).first()
     if not usuario or not security.verificar_senha(form_data.password, usuario.senha):
         raise HTTPException(status_code=401, detail="E-mail ou senha incorretos.")
     token = security.criar_token_acesso(
-        data={"sub": usuario.nome},   # Mantemos o nome no token para exibição no app
+        data={"sub": usuario.nome},   
         expires_delta=timedelta(minutes=security.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
     return {"access_token": token, "token_type": "bearer"}
@@ -54,7 +54,7 @@ def atualizar_perfil(
     if dados.nome is None and dados.email is None:
         raise HTTPException(status_code=400, detail="Nenhum dado para atualizar foi enviado.")
 
-    # Verifica duplicidade de nome ou email (se estiverem sendo alterados)
+    
     if dados.nome and dados.nome != usuario.nome:
         existe_nome = db.query(models.Usuario).filter(models.Usuario.nome == dados.nome).first()
         if existe_nome:
@@ -65,7 +65,7 @@ def atualizar_perfil(
         if existe_email:
             raise HTTPException(status_code=400, detail="Este e-mail já está cadastrado.")
 
-    # Aplica as alterações
+    
     if dados.nome:
         usuario.nome = dados.nome
     if dados.email:
@@ -94,7 +94,7 @@ def alterar_senha(
             detail="Senha atual incorreta."
         )
 
-    # Gera hash da nova senha e atualiza
+    
     usuario.senha = security.gerar_hash_senha(dados.nova_senha)
     db.commit()
 

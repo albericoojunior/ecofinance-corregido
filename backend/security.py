@@ -49,8 +49,7 @@ def obter_usuario_atual(token: str = Depends(oauth2_scheme), db: Session = Depen
     except JWTError:
         raise credenciais_exception
     
-    # Busca o usuário pelo e-mail (agora o login é por email)
-    # O "sub" do token continua sendo o nome para compatibilidade de exibição
+
     usuario = db.query(models.Usuario).filter(
         (models.Usuario.email == username) | (models.Usuario.nome == username)
     ).first()

@@ -78,11 +78,10 @@ def criar_operacao(
             db.commit()
             db.refresh(db_op)
             
-            # Concede medalhas automaticamente
+            
             verificar_e_conceder_medalhas(usuario.id, db)
 
-            # ==================== CORRIGIDO ====================
-            # Monta a resposta corretamente com ticker e tipo_ativo
+            
             return schemas.OperacaoResponse(
                 id=db_op.id,
                 ticker=ativo.ticker,
@@ -92,7 +91,7 @@ def criar_operacao(
                 preco=db_op.preco,
                 data=db_op.data
             )
-            # ==================================================
+            
 
         except HTTPException:
             db.rollback()

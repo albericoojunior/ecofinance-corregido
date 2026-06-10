@@ -6,12 +6,12 @@ import asyncio
 
 router = APIRouter(prefix="/simulador", tags=["Simulações e Juros"])
 
-# Cache simples para a SELIC (evita muitas chamadas à API do BCB)
+
 SELIC_CACHE = {
     "valor": None,
     "timestamp": None
 }
-CACHE_DURATION_MINUTES = 30  # Atualiza a cada 30 minutos
+CACHE_DURATION_MINUTES = 30  
 
 
 async def obter_taxa_selic() -> float:
@@ -21,7 +21,7 @@ async def obter_taxa_selic() -> float:
     """
     global SELIC_CACHE
 
-    # Verifica se temos cache válido
+   
     if SELIC_CACHE["valor"] is not None and SELIC_CACHE["timestamp"] is not None:
         if datetime.now() - SELIC_CACHE["timestamp"] < timedelta(minutes=CACHE_DURATION_MINUTES):
             return SELIC_CACHE["valor"]
@@ -37,13 +37,13 @@ async def obter_taxa_selic() -> float:
             if data and len(data) > 0:
                 selic = float(data[0]["valor"])
                 
-                # Atualiza o cache
+                
                 SELIC_CACHE["valor"] = selic
                 SELIC_CACHE["timestamp"] = datetime.now()
                 
                 return selic
 
-        # Se não conseguiu buscar, usa fallback
+        
         return 10.50
 
     except Exception as e:

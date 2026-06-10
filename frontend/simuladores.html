@@ -6,7 +6,7 @@
     <title>Simuladores • EcoFinance</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Chart.js para gráficos -->
+    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
@@ -88,7 +88,7 @@
             </div>
         </div>
 
-        <!-- MAIN CONTENT -->
+        
         <div class="flex-1 p-8">
            
             <div class="mb-8">
@@ -299,9 +299,7 @@
             }
         });
 
-        /**
-         * Calcula a evolução ano a ano do patrimônio (frontend)
-         */
+        
         function calcularEvolucaoJuros(valorInicial, aporteMensal, anos, taxaAnual) {
             const taxa = taxaAnual / 100;
             const taxaMensal = Math.pow(1 + taxa, 1/12) - 1;
@@ -314,7 +312,7 @@
                 labels.push(ano === 0 ? "Início" : `${ano} ano${ano > 1 ? 's' : ''}`);
 
                 if (ano > 0) {
-                    // Aplica juros compostos + aportes durante o ano
+                    
                     for (let mes = 0; mes < 12; mes++) {
                         patrimonio = patrimonio * (1 + taxaMensal) + aporteMensal;
                     }
@@ -325,9 +323,7 @@
             return { labels, valores };
         }
 
-        /**
-         * Renderiza o gráfico de linha com Chart.js
-         */
+     
         function renderizarGraficoJuros(labels, valores) {
             const ctx = document.getElementById('jurosChart');
 
@@ -381,9 +377,7 @@
             });
         }
 
-        /**
-         * Calcula evolução simples para Custo de Oportunidade (juros compostos sem aporte)
-         */
+      
         function calcularEvolucaoCustoOportunidade(valorInicial, anos, taxaAnual) {
             const taxa = taxaAnual / 100;
             const labels = [];

@@ -55,20 +55,23 @@ Bashcd backend
 python -m venv venv
 
 # Windows
-venv\Scripts\activate
+.\venv\Scripts\activate
 
 # Linux / Mac
 source venv/bin/activate
 
 pip install -r requirements.txt
+
 3. Crie o arquivo .env
+
 Dentro da pasta backend, crie um arquivo chamado .env com o seguinte conteúdo:
-envJWT_SECRET_KEY=sua-chave-secreta-aqui
+JWT_SECRET_KEY=sua-chave-secreta-aqui
 DATABASE_URL=sqlite:///./ecofinance.db
 CORS_ORIGINS=*
 ENV=development
+
 4. Execute o projeto
-Bash uvicorn main:app --reload
+Bash S
 Acesse o sistema em: http://127.0.0.1:8000
 
 📁 Estrutura do Projeto

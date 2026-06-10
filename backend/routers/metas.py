@@ -61,14 +61,11 @@ def atualizar_meta(meta_id: int,
             raise HTTPException(404, "Meta não encontrada")
 
         if valor_atual is not None:
-            # ==================== CORREÇÃO IMPORTANTE ====================
-            # Agora SOMAMOS o valor enviado ao valor atual existente.
-            # Isso permite o usuário "adicionar mais dinheiro" sem perder o que já tinha.
             if valor_atual > 0:
                 meta.valor_atual = min(meta.valor_atual + valor_atual, meta.valor_objetivo)
             else:
                 meta.valor_atual = min(valor_atual, meta.valor_objetivo)
-            # ============================================================
+        
 
         elif meta_update is not None:
             meta.nome = meta_update.nome

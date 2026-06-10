@@ -19,14 +19,14 @@ COTACOES_CACHE = {}
 CACHE_LOCK = threading.Lock()
 scheduler = BackgroundScheduler()
 
-# Tickers que já falharam (evita spam no log)
+
 INVALID_TICKERS = set()
 
 
 def _fetch_and_cache(ticker: str, tipo: models.TipoAtivoEnum) -> float:
     original_ticker = ticker.strip().upper()
 
-    # Se o ticker já foi marcado como inválido, retorna do cache
+  
     if original_ticker in INVALID_TICKERS:
         with CACHE_LOCK:
             return COTACOES_CACHE.get(original_ticker, 0.0)
@@ -50,7 +50,6 @@ def _fetch_and_cache(ticker: str, tipo: models.TipoAtivoEnum) -> float:
     if t in ticker_corrections:
         t = ticker_corrections[t]
 
-    # Adiciona .SA automaticamente
     if tipo in [models.TipoAtivoEnum.ACAO, models.TipoAtivoEnum.FII, models.TipoAtivoEnum.ETF]:
         if not t.endswith(".SA"):
             t = t + ".SA"

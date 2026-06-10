@@ -78,7 +78,7 @@
             </div>
         </div>
 
-        <!-- MAIN CONTENT -->
+        
         <div class="flex-1 p-8">
            
             <div class="flex items-center justify-between mb-8">
@@ -96,7 +96,7 @@
 
             <!-- Lista de Metas -->
             <div class="space-y-5" id="goalsList">
-                <!-- Metas carregadas via JS -->
+                
             </div>
         </div>
     </div>
@@ -345,7 +345,7 @@
             if (!currentDeletingGoalId) return;
 
             try {
-                // Tenta usar a função do api.js se existir
+                
                 if (typeof deleteGoal === 'function') {
                     await deleteGoal(currentDeletingGoalId);
                 } else {
@@ -365,7 +365,7 @@
                 showToast('Erro ao excluir meta: ' + error.message, 'error');
                 hideDeleteGoalModal();
             } finally {
-                // Atualização automática da página após excluir meta
+                
                 await loadGoals();
             }
         }

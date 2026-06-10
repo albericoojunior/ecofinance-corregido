@@ -6,7 +6,6 @@
     <title>Dashboard • EcoFinance</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Chart.js para gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
@@ -94,7 +93,7 @@
                     <h1 class="text-2xl font-semibold text-[#1F2937]">Dashboard</h1>
                     <p class="text-sm text-[#6B7280]">Visão geral da sua carteira</p>
                     <p class="text-xs text-[#9CA3AF] mt-0.5" id="lastUpdateTime">
-                        <!-- Preenchido via JavaScript -->
+                    
                     </p>
                 </div>
                 
@@ -104,7 +103,7 @@
                         <i class="fa-solid fa-sync-alt mr-2"></i> 
                         Atualizar
                     </button>
-                    <button onclick="window.location.href='operacoes.html'" 
+                    <button onclick="window.location.href='operacoes'" 
                             class="flex items-center gap-x-2 bg-[#0D3B2E] hover:bg-[#0a2f24] text-white px-5 py-2.5 rounded-2xl text-sm font-medium transition-colors">
                         <i class="fa-solid fa-plus mr-2"></i> 
                         Nova Operação
@@ -114,12 +113,12 @@
 
             <div class="p-8">
                 
-                <!-- KPI CARDS -->
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8" id="kpiCards">
-                    <!-- Preenchido via JavaScript -->
+             
                 </div>
 
-                <!-- ALOCAÇÃO DA CARTEIRA (Gráfico de Pizza) -->
+                
                 <div class="bg-white rounded-3xl border border-[#E5E7EB] p-6 mb-8" id="allocationCard">
                     <div class="flex items-center justify-between mb-4">
                         <div>
@@ -135,7 +134,7 @@
                         
                         <!-- Legenda -->
                         <div class="flex-1 w-full" id="allocationLegend">
-                            <!-- Preenchido via JavaScript -->
+                    
                         </div>
                     </div>
                 </div>
@@ -260,7 +259,7 @@
                     </div>
                 `;
 
-                // ==================== NOVO: GRÁFICO DE ALOCAÇÃO ====================
+                
                 renderAllocationChart(portfolio.ativos || []);
 
                 // Atualiza o horário da última atualização das cotações
@@ -288,7 +287,7 @@
                                     <p class="font-medium text-[#374151]">Sua carteira está vazia</p>
                                     <p class="text-sm text-[#6B7280] mt-1">Comece a investir e acompanhe seus ativos aqui.</p>
                                     
-                                    <button onclick="window.location.href='operacoes.html'" 
+                                    <button onclick="window.location.href='operacoes'" 
                                             class="mt-5 flex items-center gap-x-2 bg-[#0D3B2E] hover:bg-[#0a2f24] text-white px-5 py-2.5 rounded-2xl text-sm font-medium">
                                         <i class="fa-solid fa-plus mr-2"></i>
                                         Fazer primeira operação
@@ -335,7 +334,7 @@
             }
         }
 
-        // ==================== FUNÇÃO: GRÁFICO DE ALOCAÇÃO ====================
+    
         let allocationChartInstance = null;
 
         function renderAllocationChart(ativos) {
@@ -344,7 +343,7 @@
 
             if (!canvas || !legendContainer) return;
 
-            // Agrupar por tipo
+            
             const distribuicao = {};
             let total = 0;
 
@@ -360,7 +359,7 @@
             const valores = Object.values(distribuicao);
             const percentuais = valores.map(v => total > 0 ? ((v / total) * 100).toFixed(1) : 0);
 
-            // Cores bonitas por tipo
+        
             const cores = {
                 'ACAO': '#0D3B2E',
                 'FII': '#10B981',
@@ -371,12 +370,12 @@
 
             const backgroundColors = tipos.map(t => cores[t] || '#6B7280');
 
-            // Destruir gráfico anterior
+
             if (allocationChartInstance) {
                 allocationChartInstance.destroy();
             }
 
-            // Criar gráfico de pizza
+         
             allocationChartInstance = new Chart(canvas, {
                 type: 'doughnut',
                 data: {
@@ -408,7 +407,7 @@
                 }
             });
 
-            // Gerar legenda customizada
+  
             let legendHTML = '<div class="space-y-3">';
             tipos.forEach((tipo, index) => {
                 const cor = backgroundColors[index];
@@ -432,7 +431,7 @@
 
             legendContainer.innerHTML = legendHTML;
 
-            // Mostrar/ocultar card se não tiver dados
+
             const card = document.getElementById('allocationCard');
             if (card) {
                 card.style.display = tipos.length > 0 ? 'block' : 'none';
